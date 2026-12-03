@@ -1,0 +1,1 @@
+export async function POST(req){const {secret}=await req.json();if(!process.env.STUDIO_PASSWORD||secret!==process.env.STUDIO_PASSWORD)return Response.json({error:'Invalid studio password'},{status:401});return Response.json({openai:!!process.env.OPENAI_API_KEY,github:!!process.env.GITHUB_TOKEN,vercel:!!process.env.VERCEL_TOKEN,model:process.env.OPENAI_MODEL||'gpt-5-mini'});}
